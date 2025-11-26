@@ -1,17 +1,16 @@
-//
-//  ContentView.swift
-//  SocialCatwork
-//
-//  Created by Nikita on 25.11.2025.
-//
-
 import SwiftUI
 import SwiftData
 
 struct ContentView: View {
     
+    @StateObject var loginManager = LoginManager()
+    
     var body: some View {
-        Text("Hello")
+        if loginManager.isLogged {
+            MainView()
+        } else {
+            LoginView()
+        }
     }
 }
 
