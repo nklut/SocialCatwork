@@ -4,37 +4,68 @@ struct LoginView: View {
     
     @State private var login = ""
     @State private var password = ""
+    @State private var showSignUpView: Bool = false
+    @EnvironmentObject var auth: LoginManager
     
     var body: some View {
-        
+              
         VStack {
-            TextField("Login", text: $login)
-                .textFieldStyle(.roundedBorder)
-                .font(.system(size: 20, weight: .regular))
-                //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
-                .padding(.horizontal)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.default)
-                .submitLabel(.continue)
+            HStack {
+                Image("logo")
+                    .resizable()
+                    .frame(width: 40, height: 40)
+                    .padding()
+                
+                Spacer()
+                
+                HStack {
+                    Image(systemName: "person")
+                    Button("Sign-up") {
+                        showSignUpView = true
+                    }
+                    .padding(.trailing, 15)
+                    .sheet(isPresented: $showSignUpView) {
+                        SignUpView()
+                    }
+                }
+                
+            }
+            Spacer()
             
-            SecureField("Password", text: $password)
+            Text("Login")
+            TextField("", text: $login)
                 .textFieldStyle(.roundedBorder)
-                .font(.system(size: 20, weight: .regular))
+                .font(AppStyle.shared.textFont)
             //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
                 .padding(.horizontal)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .keyboardType(.default)
+                .submitLabel(.continue)
+            
+            Text("Password")
+            SecureField("", text: $password)
+                .textFieldStyle(.roundedBorder)
+                .font(AppStyle.shared.textFont)
+            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+                .padding(.horizontal)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
                 .submitLabel(.done)
             
             Button("Login") {
-                print("Loged in with login: \(login) and password: \(password)")
-                
+                //print("Loged in with login: \(login) and password: \(password)")
+                auth.userLogin(login: login, password: password)
             }
-            .font(.system(size: 20, weight: .semibold))
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, )
+            .font(AppStyle.shared.textFont)
             .disabled(login.isEmpty || password.isEmpty)
-            .padding()
+            .background(.elementsBackground)
+            .foregroundStyle(.white)
+            .clipShape(Capsule())
+            .buttonStyle(.bordered)
+         
+            Spacer()
         }
     }
 }

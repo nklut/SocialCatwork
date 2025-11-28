@@ -7,7 +7,7 @@ final class KeychainManager {
     private init() {}
     
     @discardableResult
-    func save(_ data: String, for key: String) {
+    func save(_ data: String, for key: String) -> Bool {
         
         guard let encodedData = data.data(using: .utf8) else { return false }
         
