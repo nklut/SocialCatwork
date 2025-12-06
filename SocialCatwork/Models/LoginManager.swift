@@ -42,7 +42,11 @@ final class LoginManager: ObservableObject {
             isLoggedIn = true
             loginDate = Date().timeIntervalSince1970
         } else {
-            //userLogin(login: userLogin, password: userPassword)
+            
+            // Request password, then login
+            // userLogin(login: userLogin, password: userPassword)
+            
+            // TEMP PATCH
             print("User exists")
         }
         
