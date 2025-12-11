@@ -7,6 +7,8 @@ final class LoginManager: ObservableObject {
     @AppStorage("loginDate") private var loginDate: Double = 0
     
     @Published var isLoggedIn: Bool = false
+    @Published var isUserExist: Bool = false
+    @Published var isPassCorrect: Bool = false
     
     init() {
         isLoggedIn = isLogged
@@ -21,19 +23,22 @@ final class LoginManager: ObservableObject {
         if userLogin == login && userPassword == password {
             isLogged = true
             isLoggedIn = true
+            isUserExist = true
+            isPassCorrect = true
             loginDate = Date().timeIntervalSince1970
-            
-            print(isLogged, isLoggedIn)
+        } else if userLogin == login && userPassword != password {
+            isUserExist = true
+            isPassCorrect = false
         } else {
-            print("Incorrect login/password")
+            isUserExist = false
+            isPassCorrect = false
         }
 
     }
     
     func userSignUp(login: String, password: String) {
         
-        let userLogin = KeychainManager.shared.load("userEmail")
-        let userPassword = KeychainManager.shared.load("userPassword")
+        let userLogin = KeychainManager.shared.load("userLogin")
         
         if userLogin == nil {
             KeychainManager.shared.save(login, for: "userLogin")
@@ -42,26 +47,22 @@ final class LoginManager: ObservableObject {
             isLoggedIn = true
             loginDate = Date().timeIntervalSince1970
         } else {
-            
-            // Request password, then login
-            // userLogin(login: userLogin, password: userPassword)
-            
-            // TEMP PATCH
-            print("User exists")
+            isUserExist = true
         }
-        
         
     }
     
     func logout() {
         isLogged = false
         isLoggedIn = false
+        isUserExist = false
+        isPassCorrect = false
     }
     
     func checkLoginExpiration() {
         let currentTime = Date().timeIntervalSince1970
         
-        // 3 days, curently 5s for tests
+        // 3 days, curently 50s for tests
         let expirationInterval: Double = 50 //3 * 24 * 60 * 60
         if currentTime - loginDate >= expirationInterval {
             logout()

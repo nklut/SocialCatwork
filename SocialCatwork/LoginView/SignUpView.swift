@@ -4,9 +4,25 @@ struct SignUpView: View {
     
     @State private var login = ""
     @State private var password = ""
+    @State private var showAccountAlert: Bool = false
+    @Environment(\.dismiss) private var dismiss
+    
     @StateObject private var auth = LoginManager()
     
     var body: some View {
+        HStack {
+            Image("logo")
+                .resizable()
+                .frame(width: 40, height: 40, alignment: .leading)
+                .padding()
+            Spacer()
+        }
+        .overlay(
+            Text("Sign Up")
+                .font(AppStyle.shared.labelFont)
+                .padding()
+        )
+        Spacer()
         Text("Login")
         TextField("", text: $login)
             .textFieldStyle(.roundedBorder)
@@ -26,19 +42,30 @@ struct SignUpView: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .submitLabel(.done)
-        
-        Button("Sign Up") {
-            //print("Loged in with login: \(login) and password: \(password)")
-            auth.userSignUp(login: login, password: password)
+        VStack {
+            Button("Sign Up") {
+                auth.userSignUp(login: login, password: password)
+                print(auth.isUserExist)
+                if auth.isUserExist {
+                    showAccountAlert = true
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .font(AppStyle.shared.textFont)
+            .disabled(login.isEmpty || password.isEmpty)
+            .background(.elementsBackground)
+            .foregroundStyle(.white)
+            .clipShape(Capsule())
+            .buttonStyle(.bordered)
+            .alert("You already have an account", isPresented: $showAccountAlert) {
+                Button("OK", role: .cancel) {
+                    dismiss()
+                }
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, )
-        .font(AppStyle.shared.textFont)
-        .disabled(login.isEmpty || password.isEmpty)
-        .background(.elementsBackground)
-        .foregroundStyle(.white)
-        .clipShape(Capsule())
-        .buttonStyle(.bordered)
+        .padding()
+        Spacer()
+        
     }
 }
 

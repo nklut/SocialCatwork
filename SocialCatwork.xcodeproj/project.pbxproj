@@ -29,9 +29,33 @@
 		116BC25E2ED5DEF500984911 /* SocialCatworkUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SocialCatworkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		11F3F6E12EEAD49600D4D420 /* Exceptions for "SocialCatwork" folder in "SocialCatwork" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				TODO.txt,
+			);
+			target = 116BC2442ED5DEF300984911 /* SocialCatwork */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		11F3F6E22EEAD49600D4D420 /* Exceptions for "SocialCatwork" folder in "Compile Sources" phase from "SocialCatwork" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 116BC2412ED5DEF300984911 /* Sources */;
+			membershipExceptions = (
+				TODO.txt,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		116BC2472ED5DEF300984911 /* SocialCatwork */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				11F3F6E12EEAD49600D4D420 /* Exceptions for "SocialCatwork" folder in "SocialCatwork" target */,
+				11F3F6E22EEAD49600D4D420 /* Exceptions for "SocialCatwork" folder in "Compile Sources" phase from "SocialCatwork" target */,
+			);
 			path = SocialCatwork;
 			sourceTree = "<group>";
 		};
