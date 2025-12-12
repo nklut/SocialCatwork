@@ -62,8 +62,8 @@ final class LoginManager: ObservableObject {
     func checkLoginExpiration() {
         let currentTime = Date().timeIntervalSince1970
         
-        // 3 days, curently 50s for tests
-        let expirationInterval: Double = 50 //3 * 24 * 60 * 60
+        // 7 days default, curently 50s for tests
+        let expirationInterval: Double = 50 //7 * 24 * 60 * 60
         if currentTime - loginDate >= expirationInterval {
             logout()
         }
