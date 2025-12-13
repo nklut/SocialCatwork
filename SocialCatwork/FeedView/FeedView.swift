@@ -8,7 +8,28 @@ struct FeedView: View {
     @State private var factText: String = ""
     @State private var imageUrl: String?
     
+    let items = 1...20
+    let columns: [GridItem] = [
+        GridItem(.flexible())
+    ]
+    let subs = 10
+    
     var body: some View {
+        
+        HStack {
+            Image("logo")
+                .resizable()
+                .frame(width: 40, height: 40, alignment: .leading)
+                .padding()
+            Spacer()
+        }
+        .overlay(
+            Text("Feed")
+                .font(AppStyle.shared.labelFont)
+                .padding()
+        )
+        Spacer()
+        
         Text(factText)
         
         if let url = imageUrl, let imageURL = URL(string: url) {
@@ -47,6 +68,17 @@ struct FeedView: View {
             }
             
         }
+        
+        ScrollView {
+            LazyVGrid(columns: columns, spacing: 10) {
+                ForEach(items, id: \.self) { item in
+                    FeedItemVGrid(item: item, subs: subs)
+                }
+            }
+            .padding()
+        }
+        Spacer()
+        
     }
 }
 
