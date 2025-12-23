@@ -43,13 +43,11 @@ struct SettingsView: View {
                     }
                     .padding(.trailing, 15)
                     .sheet(isPresented: $showResetPassword) {
-                        ResetPasswordView()
+                        ResetPasswordView(isPresented: $showResetPassword)
                     }
                 }
             }
         }
-        
-        Text("User settings: Picture, name, username, password")
         Spacer()
         
     }

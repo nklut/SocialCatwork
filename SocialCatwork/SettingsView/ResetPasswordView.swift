@@ -2,6 +2,9 @@ import SwiftUI
 
 struct ResetPasswordView: View {
     @State private var password = ""
+    @State private var showingResetPasswordView: Bool = false
+    
+    @Binding var isPresented: Bool
     
     var body: some View {
         VStack {
@@ -34,10 +37,15 @@ struct ResetPasswordView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
+            
+            HStack {
+                Button("Reset password") {
+                   isPresented = false
+                }
+                
+            }
+            
         }
     }
 }
 
-#Preview {
-    ResetPasswordView()
-}
