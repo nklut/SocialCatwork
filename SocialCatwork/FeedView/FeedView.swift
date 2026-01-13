@@ -2,7 +2,7 @@ import SwiftUI
 
 struct FeedView: View {
 
-    let items = 1...20
+    let items = 1...100
     let columns: [GridItem] = [
         GridItem(.flexible())
     ]
