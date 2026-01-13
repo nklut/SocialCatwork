@@ -1,50 +1,70 @@
 import SwiftUI
 
 struct FeedItemVGrid: View {
-    
-    @State private var backgroundColor = Color.random
-    
-    let item: Int
-    let subs: Int
-    
 
-    
+    @State private var catFact: String = "Loading..."
+    @State private var imageUrl: String?
+    @State private var backgroundColor = Color.random
+
+    private let catNames = [
+        "Luna", "Oliver", "Leo", "Milo", "Charlie",
+        "Simba", "Bella", "Chloe", "Lucy", "Max"
+    ]
+
+    private let name: String = [
+        "Luna", "Oliver", "Leo", "Milo", "Charlie",
+        "Simba", "Bella", "Chloe", "Lucy", "Max"
+    ].randomElement()!
+
+    private let subs: Int = Int.random(in: 0...100_000)
+
     var body: some View {
-        VStack {
-            HStack {
-                Image("logo")
-                    .resizable()
-                    .frame(width: 100, height: 100, alignment: .leading)
-                VStack {
-                    HStack{
-                        Text("Cat Name")
-                            .font(AppStyle.shared.textFont)
-                        Spacer()
-                    }
-                    HStack{
-                        Image(systemName: "person")
-                        Text(String(subs))
-                            .font(AppStyle.shared.textFont)
-                        Text("Subs")
-                            .font(AppStyle.shared.textFont)
-                        Spacer()
-                    }
+        VStack(alignment: .leading, spacing: 12) {
+
+            if let imageUrl {
+                AsyncImage(url: URL(string: imageUrl)) { image in
+                    image
+                        .resizable()
+                        .scaledToFill()
+                } placeholder: {
+                    ProgressView()
                 }
+                .frame(height: 180)
+                .clipped()
+                .cornerRadius(12)
             }
-            
-            Text("Here goes random cat quote")
+
+            Text(name)
+                .font(AppStyle.shared.textFont)
+
+            HStack {
+                Image(systemName: "person")
+                Text("\(subs) Subs")
+                    .font(AppStyle.shared.textFont)
+            }
+
+            Text(catFact)
                 .font(AppStyle.shared.mainHeaderFont)
-            
-            
-            
         }
-        .padding(.all, 20)
-        .background(backgroundColor) // Optional: Give the background a color
-        .cornerRadius(16) // Optional: Round the background as well
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(backgroundColor, lineWidth: 3) // Draw the rounded border with a specified color and width
-        )
+        .padding(16)
+        .background(backgroundColor)
+        .cornerRadius(16)
+        .task {
+            await loadData()
+        }
+    }
+
+    private func loadData() async {
+        async let fact = CatAPI.shared.fetchFact()
+        async let image = try? CatImageAPI.shared.fetchRandomImage()
+
+        if let fact = await fact {
+            catFact = fact.fact
+        }
+
+        if let image = await image {
+            imageUrl = image.url
+        }
     }
 }
 
@@ -59,5 +79,5 @@ extension Color {
 }
 
 #Preview {
-    FeedItemVGrid(item: 10, subs: 120)
+    FeedItemVGrid()
 }

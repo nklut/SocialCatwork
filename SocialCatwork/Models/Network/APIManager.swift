@@ -1,24 +1,16 @@
-
 import Foundation
 
-//{"fact":"A cat can sprint at about thirty-one miles per hour.","length":52}
+// Структура для получения фактов о котах
 struct CatFact: Codable {
     let fact: String
     let length: Int
-}
-
-// [{"id":"1dc","url":"https://cdn2.thecatapi.com/images/1dc.png","width":1024,"height":765}]
-struct CatImage: Codable, Identifiable {
-    let id: String
-    let url: String
-    let width: Int
-    let height: Int
 }
 
 final class CatAPI {
     static let shared = CatAPI()
     private init() {}
 
+    // Функция для получения случайного факта о котах
     func fetchFact() async -> CatFact? {
         let url = URL(string: "https://catfact.ninja/fact")!
 
@@ -32,10 +24,19 @@ final class CatAPI {
     }
 }
 
+// Структура для изображения кота
+struct CatImage: Codable, Identifiable {
+    let id: String
+    let url: String
+    let width: Int
+    let height: Int
+}
+
 final class CatImageAPI {
     static let shared = CatImageAPI()
     private init() {}
 
+    // Функция для получения случайного изображения кота
     func fetchRandomImage() async throws -> CatImage {
         let url = URL(string: "https://api.thecatapi.com/v1/images/search")!
 
