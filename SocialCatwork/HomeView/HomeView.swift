@@ -89,4 +89,5 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        .environmentObject(UserProfile())
 }

@@ -2,8 +2,7 @@ import SwiftUI
 
 struct HomeUserView: View {
     
-    @StateObject private var user = UserStorage.shared.load()
-    
+    @EnvironmentObject var user: UserProfile
     
     var body: some View {
         
