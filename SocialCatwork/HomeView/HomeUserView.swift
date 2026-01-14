@@ -1,11 +1,32 @@
 import SwiftUI
 
 struct HomeUserView: View {
+    
+    @StateObject private var user = UserStorage.shared.load()
+    
+    
     var body: some View {
+        
+        
         HStack {
-            Image("logo")
-            Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+            
+            if let data = user.userImage,
+               let uiImage = UIImage(data: data) {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .frame(width: 100, height: 100)
+                    .padding(.horizontal)
+            }
+            Text(user.name)
+                .font(AppStyle.shared.subHeaderFont)
+            Spacer()
         }
+        HStack{
+            Text("Followers: \(user.followersCount)")
+                .padding(.horizontal)
+            Spacer()
+        }
+        .padding(.bottom, 10)
     }
 }
 

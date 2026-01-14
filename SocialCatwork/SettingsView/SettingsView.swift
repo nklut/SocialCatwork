@@ -6,8 +6,8 @@ struct SettingsView: View {
     
     @Binding var isNotificationsSoundOn: Bool
     
-    @State private var userName: String = "Current name"
-    @State private var showResetPassword: Bool = false
+    @EnvironmentObject var user: UserProfile
+    @State private var showResetPassword = false
     
     var body: some View {
         HStack {
@@ -35,18 +35,31 @@ struct SettingsView: View {
             
             Section {
                 Text("User settings")
-                UserImagePicker()
-                Text("Username: \(userName)")
-                HStack {
-                    Button("Reset password") {
-                        showResetPassword = true
-                    }
-                    .padding(.trailing, 15)
-                    .sheet(isPresented: $showResetPassword) {
-                        ResetPasswordView(isPresented: $showResetPassword)
-                    }
+                    .font(.headline)
+
+                // Фото пользователя
+                UserImagePicker(imageData: $user.userImage)
+
+                // Имя пользователя
+                TextField("Username", text: $user.name)
+                    .textInputAutocapitalization(.words)
+
+                // Подписчики (пример редактирования)
+                Stepper(
+                    "Followers: \(user.followersCount)",
+                    value: $user.followersCount,
+                    in: 0...1_000_000
+                )
+
+                // Сброс пароля
+                Button("Reset password") {
+                    showResetPassword = true
+                }
+                .sheet(isPresented: $showResetPassword) {
+                    ResetPasswordView(isPresented: $showResetPassword)
                 }
             }
+
         }
         Spacer()
         
@@ -55,6 +68,13 @@ struct SettingsView: View {
 
 #Preview {
     SettingsView(isNotificationsSoundOn: .constant(true))
+        .environmentObject(
+            UserProfile(
+                name: "Preview User",
+                followersCount: 123,
+                userImage: UIImage(systemName: "person.circle")?.pngData()
+            )
+        )
 }
 
 

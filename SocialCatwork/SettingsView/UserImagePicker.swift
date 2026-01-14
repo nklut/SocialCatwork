@@ -2,49 +2,54 @@ import SwiftUI
 import PhotosUI
 
 struct UserImagePicker: View {
-    
-    @State private var selectedItem: PhotosPickerItem? = nil
-    @State private var selectedImage: Image? = nil
-    
+
+    @Binding var imageData: Data?
+
+    @State private var selectedItem: PhotosPickerItem?
+
     var body: some View {
-        VStack {
-            // Display the selected image if available
-            if let selectedImage {
-                selectedImage
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 200, height: 200)
-            } else {
-                Text("No image selected")
+        VStack(spacing: 12) {
+
+            // Аватар
+            Group {
+                if let data = imageData,
+                   let uiImage = UIImage(data: data) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                } else {
+                    Image(systemName: "person.crop.circle.fill")
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundColor(.gray)
+                        .padding(20)
+                }
             }
-            
-            // 3. The PhotosPicker view
+            .frame(width: 100, height: 100)
+            .clipShape(Circle())
+            .background(Color(.systemGray6))
+            .clipShape(Circle())
+
+            // Кнопка выбора
             PhotosPicker(
                 selection: $selectedItem,
-                matching: .images, // Filter to only show images
+                matching: .images,
                 photoLibrary: .shared()
             ) {
-                Text("Select Image")
+                Text("Change photo")
+                    .font(.subheadline)
             }
-            .buttonStyle(.borderedProminent)
-            
-            // Watch for changes to the selected item and load the image
         }
         .onChange(of: selectedItem) { newItem in
-            Task { // Use a Task for the asynchronous loading process
-                if let data = try? await newItem?.loadTransferable(type: Data.self) {
-                    if let uiImage = UIImage(data: data) {
-                        // Update the main thread state with the UIImage
-                        await MainActor.run {
-                            self.selectedImage = Image(uiImage: uiImage)
-                        }
+            guard let newItem else { return }
+
+            Task {
+                if let data = try? await newItem.loadTransferable(type: Data.self) {
+                    await MainActor.run {
+                        imageData = data
                     }
                 }
             }
         }
     }
-}
-
-#Preview {
-    UserImagePicker()
 }
