@@ -1,22 +1,20 @@
 import SwiftUI
 
 struct HomeView: View {
-    
-    let columns = [
-        GridItem(.flexible())
-    ]
-    
-    @State private var quote: String = ""
-    @State private var quotes: [String] = []
-    
+
+    @EnvironmentObject var user: UserProfile
+
+    @State private var cats: [HomeCatItem] = []
+
+    private let columns = [GridItem(.flexible())]
+
     var body: some View {
-        
         ScrollView {
             VStack {
                 HStack {
                     Image("logo")
                         .resizable()
-                        .frame(width: 40, height: 40, alignment: .leading)
+                        .frame(width: 40, height: 40)
                         .padding()
                     Spacer()
                 }
@@ -25,65 +23,74 @@ struct HomeView: View {
                         .font(AppStyle.shared.labelFont)
                         .padding()
                 )
-                
+
                 HStack {
                     Text("Me")
                         .padding()
                         .font(AppStyle.shared.mainHeaderFont)
                     Spacer()
                 }
-                
+
                 HomeUserView()
-                
-                
+
                 HStack {
                     Text("Followers")
                         .padding(.leading)
                         .font(AppStyle.shared.mainHeaderFont)
                     Spacer()
                 }
-                
+
                 ScrollView(.horizontal) {
                     LazyHStack(spacing: 10) {
-                        ForEach(0..<10, id: \.self) { _ in
-                            HomeItemHGrid()
-                                .containerRelativeFrame(.horizontal, count: 3, spacing: 10)
+                        ForEach(cats) { cat in
+                            HomeItemHGrid(
+                                imageURL: cat.imageURL,
+                                name: cat.name
+                            )
+                            .containerRelativeFrame(.horizontal, count: 3, spacing: 10)
                         }
                     }
                 }
                 .frame(height: 100)
                 .safeAreaPadding(.horizontal, 16)
-            }
-            
-            TextField("New Quote", text: $quote)
-                .textFieldStyle(.roundedBorder)
-                .padding(.horizontal)
-            
-            Button("Post") {
-                guard !quote.isEmpty else { return }
-                quotes.append(quote)
-                quote = ""
-            }
-            
-            
-            HStack {
-                Text("My Cat quotes")
-                    .padding(.leading)
-                    .font(AppStyle.shared.mainHeaderFont)
-                Spacer()
-            }
-            
-            ScrollView {
-                LazyVGrid(columns: columns, spacing: 10) {
-                    ForEach(0..<10, id: \.self) { _ in
-                        HomeQuotesItemHGrid()
-                    }
+
+                HStack {
+                    Text("My Cat quotes")
+                        .padding(.horizontal)
+                        .font(AppStyle.shared.mainHeaderFont)
+                    Spacer()
                 }
-                .padding(.horizontal)
+
+                HomeQuotesItemHGrid(user: user)
             }
-            .safeAreaPadding(.vertical, 16)
         }
-        Spacer()
+        .task {
+            if cats.isEmpty {
+                await loadCats()
+            }
+        }
+    }
+
+    private func loadCats() async {
+        var result: [HomeCatItem] = []
+
+        for _ in 0..<10 {
+            do {
+                let image = try await CatImageAPI.shared.fetchRandomImage()
+                if let url = URL(string: image.url) {
+                    result.append(
+                        HomeCatItem(
+                            imageURL: url,
+                            name: CatNames.random()
+                        )
+                    )
+                }
+            } catch {
+                print("Cat load error:", error)
+            }
+        }
+
+        cats = result
     }
 }
 

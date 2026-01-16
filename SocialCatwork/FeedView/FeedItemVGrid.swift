@@ -6,16 +6,7 @@ struct FeedItemVGrid: View {
     @State private var imageUrl: String?
     @State private var backgroundColor = Color.random
 
-    private let catNames = [
-        "Luna", "Oliver", "Leo", "Milo", "Charlie",
-        "Simba", "Bella", "Chloe", "Lucy", "Max"
-    ]
-
-    private let name: String = [
-        "Luna", "Oliver", "Leo", "Milo", "Charlie",
-        "Simba", "Bella", "Chloe", "Lucy", "Max"
-    ].randomElement()!
-
+    private let name = CatNames.random()
     private let subs: Int = Int.random(in: 0...100_000)
 
     var body: some View {

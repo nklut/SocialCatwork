@@ -1,42 +1,4 @@
 
+1. Шапку в отдельный View
+2. Данные пользователя выгружаются(очищаются) после закрытия приложения
 
-1. Экран настроек
-
-        Text(factText)
-        
-        if let url = imageUrl, let imageURL = URL(string: url) {
-            AsyncImage(url: imageURL) { image in
-                image
-                    .resizable()
-                    .scaledToFit()
-                    .frame(maxHeight: 300)
-            } placeholder: {
-                ProgressView()
-            }
-        } else {
-            Text("Нажми кнопку, чтобы загрузить фото")
-        }
-        
-        Button("Get info") {
-            Task {
-                if let fact = await catAPI.fetchFact() {
-                    print("Hey")
-                    factText = fact.fact
-                } else {
-                    factText = "Ошибка загрузки данных"
-                }
-            }
-        }
-        
-        Button("Get img") {
-            
-            Task {
-                do {
-                    let img = try await catImageAPI.fetchRandomImage()
-                    imageUrl = img.url
-                } catch {
-                    print("Ошибка:", error)
-                }
-            }
-            
-        }

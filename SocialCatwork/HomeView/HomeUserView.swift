@@ -6,7 +6,6 @@ struct HomeUserView: View {
     
     var body: some View {
         
-        
         HStack {
             
             if let data = user.userImage,
@@ -30,5 +29,13 @@ struct HomeUserView: View {
 }
 
 #Preview {
+    let user = UserProfile(
+        name: "Sample Username",
+        followersCount: 128,
+        userImage: UIImage(systemName: "person.circle.fill")?.pngData()
+    )
+
     HomeUserView()
+        .environmentObject(user)
+        .padding()
 }

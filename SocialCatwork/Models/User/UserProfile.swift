@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 
 final class UserProfile: ObservableObject, Codable {
@@ -5,21 +6,25 @@ final class UserProfile: ObservableObject, Codable {
     @Published var name: String
     @Published var followersCount: Int
     @Published var userImage: Data?
+    @Published var quotes: [UserQuote]
 
     enum CodingKeys: String, CodingKey {
         case name
         case followersCount
         case userImage
+        case quotes
     }
 
     init(
         name: String = "User Name",
         followersCount: Int = 0,
-        userImage: Data? = UIImage(named: "logo")?.pngData()
+        userImage: Data? = UIImage(named: "logo")?.pngData(),
+        quotes: [UserQuote] = []
     ) {
         self.name = name
         self.followersCount = followersCount
         self.userImage = userImage
+        self.quotes = quotes
     }
 
     required init(from decoder: Decoder) throws {
@@ -28,6 +33,7 @@ final class UserProfile: ObservableObject, Codable {
         name = try container.decode(String.self, forKey: .name)
         followersCount = try container.decode(Int.self, forKey: .followersCount)
         userImage = try container.decodeIfPresent(Data.self, forKey: .userImage)
+        quotes = try container.decodeIfPresent([UserQuote].self, forKey: .quotes) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -36,29 +42,15 @@ final class UserProfile: ObservableObject, Codable {
         try container.encode(name, forKey: .name)
         try container.encode(followersCount, forKey: .followersCount)
         try container.encode(userImage, forKey: .userImage)
-    }
-}
-
-final class UserStorage {
-
-    static let shared = UserStorage()
-    private let key = "user_profile"
-
-    private init() {}
-
-    func save(_ user: UserProfile) {
-        if let data = try? JSONEncoder().encode(user) {
-            UserDefaults.standard.set(data, forKey: key)
-        }
+        try container.encode(quotes, forKey: .quotes)
     }
 
-    func load() -> UserProfile {
-        guard
-            let data = UserDefaults.standard.data(forKey: key),
-            let user = try? JSONDecoder().decode(UserProfile.self, from: data)
-        else {
-            return UserProfile()
-        }
-        return user
+    func addQuote(_ text: String) {
+        let quote = UserQuote(text: text)
+        quotes.insert(quote, at: 0)
+    }
+
+    func removeQuote(_ quote: UserQuote) {
+        quotes.removeAll { $0.id == quote.id }
     }
 }
