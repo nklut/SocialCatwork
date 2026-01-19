@@ -1,51 +1,91 @@
 import SwiftUI
 
 struct ResetPasswordView: View {
-    @State private var password = ""
-    @State private var showingResetPasswordView: Bool = false
-    
+
+    @State private var currentPassword = ""
+    @State private var newPassword = ""
+    @State private var repeatPassword = ""
+
+    @State private var errorMessage: String?
+
     @Binding var isPresented: Bool
-    
+
     var body: some View {
-        VStack {
-            Text("Current Password")
-            SecureField("", text: $password)
+        VStack(spacing: 16) {
+
+            Text("Reset password")
+                .font(AppStyle.shared.subHeaderFont)
+
+            SecureField("Current password", text: $currentPassword)
                 .textFieldStyle(.roundedBorder)
                 .font(AppStyle.shared.textFont)
-            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+                .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
+                .padding(.horizontal)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.continue)
+
+            SecureField("New password", text: $newPassword)
+                .textFieldStyle(.roundedBorder)
+                .font(AppStyle.shared.textFont)
+                .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
+                .padding(.horizontal)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.continue)
+
+            SecureField("Repeat new password", text: $repeatPassword)
+                .textFieldStyle(.roundedBorder)
+                .font(AppStyle.shared.textFont)
+                .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
                 .padding(.horizontal)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
-            
-            Text("New Password")
-            SecureField("", text: $password)
-                .textFieldStyle(.roundedBorder)
-                .font(AppStyle.shared.textFont)
-            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
-                .padding(.horizontal)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
-            
-            Text("Repeat new Password")
-            SecureField("", text: $password)
-                .textFieldStyle(.roundedBorder)
-                .font(AppStyle.shared.textFont)
-            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
-                .padding(.horizontal)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
-            
-            HStack {
-                Button("Reset password") {
-                   isPresented = false
-                }
-                
+
+            if let errorMessage {
+                Text(errorMessage)
+                    .foregroundColor(.red)
+                    .font(.footnote)
             }
             
+            Button {
+                resetPassword()
+            } label: {
+                Text("Reset password")
+                    .frame(maxWidth: .infinity, maxHeight: 30)
+                    .font(AppStyle.shared.textFont)
+                    .clipShape(Capsule())
+                    .contentShape(Rectangle())
+            }
+
+            Spacer()
         }
+        .padding()
+    }
+
+    private func resetPassword() {
+        guard let storedPassword = KeychainManager.shared.load("userPassword") else {
+            errorMessage = "No saved password"
+            return
+        }
+
+        guard currentPassword == storedPassword else {
+            errorMessage = "Current password is incorrect"
+            return
+        }
+
+        guard !newPassword.isEmpty else {
+            errorMessage = "New password can't be empty"
+            return
+        }
+
+        guard newPassword == repeatPassword else {
+            errorMessage = "Passwords do not match"
+            return
+        }
+
+        KeychainManager.shared.save(newPassword, for: "userPassword")
+        isPresented = false
     }
 }
-

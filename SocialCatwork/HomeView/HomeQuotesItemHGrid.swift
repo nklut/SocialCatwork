@@ -11,6 +11,7 @@ struct HomeQuotesItemHGrid: View {
                 VStack(spacing: 12) {
                     ForEach(user.quotes) { quote in
                         QuoteItemView(text: quote.text)
+                            .padding(.horizontal)
                     }
                     addQuoteView
                 }
@@ -21,19 +22,20 @@ struct HomeQuotesItemHGrid: View {
     private var addQuoteView: some View {
         VStack(spacing: 8) {
             TextField("Add new quote", text: $newQuoteText)
-                .textFieldStyle(.roundedBorder)
+                .textFieldStyle(.plain)
+                .padding()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(AppStyle.shared.itemBackground)
+                .cornerRadius(16)
+                .padding(.horizontal)
 
             Button("Post") {
                 guard !newQuoteText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
                 user.addQuote(newQuoteText)
                 newQuoteText = ""
             }
-            .font(.caption)
+            .font(AppStyle.shared.textFont)
         }
-        .padding()
-        .background(Color.gray.opacity(0.15))
-        .cornerRadius(16)
-        .padding(.horizontal)
     }
 }
 
@@ -44,10 +46,9 @@ struct HomeQuotesItemHGrid: View {
         quotes: [
             UserQuote(text: "Cats"),
             UserQuote(text: "Cats rule"),
-            UserQuote(text: "Cats rule the world")
+            UserQuote(text: "Very very long Cat text that should cover 2 lines for the frame testing")
         ]
     )
 
     HomeQuotesItemHGrid(user: user)
-        .padding()
 }

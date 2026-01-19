@@ -5,26 +5,30 @@ struct HomeUserView: View {
     @EnvironmentObject var user: UserProfile
     
     var body: some View {
-        
-        HStack {
-            
-            if let data = user.userImage,
-               let uiImage = UIImage(data: data) {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .frame(width: 100, height: 100)
-                    .padding(.horizontal)
+        VStack {
+            HStack {
+                Text("Me")
+                    .font(AppStyle.shared.mainHeaderFont)
+                Spacer()
             }
-            Text(user.name)
-                .font(AppStyle.shared.subHeaderFont)
-            Spacer()
+            HStack {
+                if let data = user.userImage,
+                   let uiImage = UIImage(data: data) {
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .frame(width: 100, height: 100)
+                }
+                Text(user.name)
+                    .font(AppStyle.shared.subHeaderFont)
+                Spacer()
+            }
+            HStack {
+                Text("Followers: \(user.followersCount)")
+                    .padding(.horizontal)
+                    .font(AppStyle.shared.textFont)
+                Spacer()
+            }
         }
-        HStack{
-            Text("Followers: \(user.followersCount)")
-                .padding(.horizontal)
-            Spacer()
-        }
-        .padding(.bottom, 10)
     }
 }
 
@@ -37,5 +41,4 @@ struct HomeUserView: View {
 
     HomeUserView()
         .environmentObject(user)
-        .padding()
 }

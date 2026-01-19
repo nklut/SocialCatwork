@@ -29,7 +29,7 @@ final class UserProfile: ObservableObject, Codable {
     init(
         name: String = "User Name",
         followersCount: Int = 0,
-        userImage: Data? = UIImage(named: "logo")?.pngData(),
+        userImage: Data? = UIImage(systemName: "person.circle.fill")?.pngData(),
         quotes: [UserQuote] = []
     ) {
         self.name = name

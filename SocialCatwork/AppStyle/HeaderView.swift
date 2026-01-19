@@ -4,6 +4,7 @@ struct HeaderView: View {
     
     @State var screenName: String
     
+    // Header for different App Views
     var body: some View {
         HStack {
             Image("logo")

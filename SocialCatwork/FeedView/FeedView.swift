@@ -12,6 +12,7 @@ struct FeedView: View {
         VStack {
             HeaderView(screenName: "Feed")
             
+            // Random subscribers got from API
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(items, id: \.self) { _ in

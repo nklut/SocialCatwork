@@ -23,49 +23,45 @@ struct SignUpView: View {
                 .padding()
         )
         Spacer()
-        Text("Login")
-        TextField("", text: $login)
+        TextField("Login", text: $login)
             .textFieldStyle(.roundedBorder)
             .font(AppStyle.shared.textFont)
-        //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+            .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
             .padding(.horizontal)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .submitLabel(.continue)
         
-        Text("Password")
-        SecureField("", text: $password)
+        SecureField("Password", text: $password)
             .textFieldStyle(.roundedBorder)
             .font(AppStyle.shared.textFont)
-        //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+            .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
             .padding(.horizontal)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .submitLabel(.done)
         VStack {
-            Button("Sign Up") {
+            Button {
                 auth.userSignUp(login: login, password: password)
                 print(auth.isUserExist)
                 if auth.isUserExist {
                     showAccountAlert = true
                 }
+            } label: {
+                Text("Sign up")
+                    .frame(maxWidth: .infinity, maxHeight: 30)
+                    .font(AppStyle.shared.textFont)
+                    .clipShape(Capsule())
+                    .contentShape(Rectangle())
             }
-            .frame(maxWidth: .infinity)
-            .font(AppStyle.shared.textFont)
             .disabled(login.isEmpty || password.isEmpty)
-            .background(.elementsBackground)
-            .foregroundStyle(.white)
-            .clipShape(Capsule())
-            .buttonStyle(.bordered)
             .alert("You already have an account", isPresented: $showAccountAlert) {
                 Button("OK", role: .cancel) {
                     dismiss()
                 }
             }
         }
-        .padding()
         Spacer()
-        
     }
 }
 

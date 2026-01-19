@@ -9,8 +9,6 @@ struct UserImagePicker: View {
 
     var body: some View {
         VStack(spacing: 12) {
-
-            // Аватар
             Group {
                 if let data = imageData,
                    let uiImage = UIImage(data: data) {
@@ -30,7 +28,6 @@ struct UserImagePicker: View {
             .background(Color(.systemGray6))
             .clipShape(Circle())
 
-            // Кнопка выбора
             PhotosPicker(
                 selection: $selectedItem,
                 matching: .images,

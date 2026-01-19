@@ -2,8 +2,6 @@ import SwiftUI
 
 struct MainView: View {
     
-    @AppStorage("isNotificationsSoundOn") private var isNotificationsSoundOn: Bool = true
-    
     var body: some View {
         TabView {
             
@@ -16,12 +14,8 @@ struct MainView: View {
             }
             
             Tab("Settings", systemImage: "gear") {
-                SettingsView(isNotificationsSoundOn: $isNotificationsSoundOn)
+                SettingsView()
             }
         }
     }
-}
-
-#Preview {
-    MainView()
 }

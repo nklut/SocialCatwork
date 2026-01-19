@@ -12,15 +12,9 @@ struct HomeView: View {
         ScrollView {
             VStack {
                 HeaderView(screenName: "Home")
-
-                HStack {
-                    Text("Me")
-                        .padding()
-                        .font(AppStyle.shared.mainHeaderFont)
-                    Spacer()
-                }
-
+                
                 HomeUserView()
+                    .padding()
 
                 HStack {
                     Text("Followers")
@@ -45,7 +39,7 @@ struct HomeView: View {
 
                 HStack {
                     Text("My Cat quotes")
-                        .padding(.horizontal)
+                        .padding()
                         .font(AppStyle.shared.mainHeaderFont)
                     Spacer()
                 }

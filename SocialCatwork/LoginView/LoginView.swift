@@ -38,27 +38,25 @@ struct LoginView: View {
             
             Spacer()
             
-            Text("Login")
-            TextField("", text: $login)
+            TextField("Login", text: $login)
                 .textFieldStyle(.roundedBorder)
                 .font(AppStyle.shared.textFont)
-            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+                .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
                 .padding(.horizontal)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.continue)
             
-            Text("Password")
-            SecureField("", text: $password)
+            SecureField("Password", text: $password)
                 .textFieldStyle(.roundedBorder)
                 .font(AppStyle.shared.textFont)
-            //.background(RoundedRectangle(cornerRadius: 8).stroke(Color.red))
+                .background(RoundedRectangle(cornerRadius: 16).stroke(AppStyle.shared.itemBackground))
                 .padding(.horizontal)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
             VStack {
-                Button("Login") {
+                Button {
                     
                     auth.userLogin(login: login, password: password)
                     
@@ -70,14 +68,14 @@ struct LoginView: View {
                         showSignUpAlert = true
                     }
                     
+                } label: {
+                    Text("Login")
+                        .frame(maxWidth: .infinity, maxHeight: 30)
+                        .font(AppStyle.shared.textFont)
+                        .clipShape(Capsule())
+                        .contentShape(Rectangle())
                 }
-                .frame(maxWidth: .infinity)
-                .font(AppStyle.shared.textFont)
                 .disabled(login.isEmpty || password.isEmpty)
-                .background(.elementsBackground)
-                .foregroundStyle(.white)
-                .clipShape(Capsule())
-                .buttonStyle(.bordered)
                 .alert("Account not found", isPresented: $showSignUpAlert) {
                     HStack {
                         Button("Yes") {
@@ -86,7 +84,6 @@ struct LoginView: View {
                         .sheet(isPresented: $showSignUpView) {
                             SignUpView()
                         }
-                        
                         Button("Cancel", role: .cancel) {}
                     }
                 } message: {
@@ -96,8 +93,6 @@ struct LoginView: View {
                     Button("OK", role: .cancel) { }
                 }
             }
-            .padding()
-            
             Spacer()
         }
     }

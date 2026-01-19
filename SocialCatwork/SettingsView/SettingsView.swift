@@ -4,8 +4,6 @@ struct SettingsView: View {
     
     @Environment(\.colorScheme) var colorScheme
     
-    @Binding var isNotificationsSoundOn: Bool
-    
     @EnvironmentObject var user: UserProfile
     @State private var showResetPassword = false
     
@@ -19,28 +17,21 @@ struct SettingsView: View {
                 }
                 
                 Section {
-                    Toggle("Notification sound", isOn: $isNotificationsSoundOn)
-                }
-                
-                Section {
                     Text("User settings")
-                        .font(.headline)
+                        .font(AppStyle.shared.subHeaderFont)
                     
-                    // Фото пользователя
                     UserImagePicker(imageData: $user.userImage)
                     
-                    // Имя пользователя
                     TextField("Username", text: $user.name)
                         .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
                     
-                    // Подписчики (пример редактирования)
                     Stepper(
                         "Followers: \(user.followersCount)",
                         value: $user.followersCount,
                         in: 0...1_000_000
                     )
                     
-                    // Сброс пароля
                     Button("Reset password") {
                         showResetPassword = true
                     }
@@ -50,12 +41,15 @@ struct SettingsView: View {
                 }
                 
             }
+            .scrollContentBackground(.hidden)
+            .background(.white)
+            
         }
     }
 }
 
 #Preview {
-    SettingsView(isNotificationsSoundOn: .constant(true))
+    SettingsView()
         .environmentObject(
             UserProfile(
                 name: "Preview User",

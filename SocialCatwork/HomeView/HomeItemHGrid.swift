@@ -29,7 +29,7 @@ struct HomeItemHGrid: View {
             }
 
             Text(name)
-                .font(.caption)
+                .font(AppStyle.shared.textFont)
         }
     }
 }
