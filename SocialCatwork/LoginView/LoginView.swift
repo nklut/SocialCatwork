@@ -19,15 +19,15 @@ struct LoginView: View {
                     .frame(width: 40, height: 40, alignment: .leading)
                     .padding()
                 Spacer()
-                HStack {
-                    Image(systemName: "person")
-                    Button("Sign-up") {
-                        showSignUpView = true
-                    }
-                    .padding(.trailing, 15)
-                    .sheet(isPresented: $showSignUpView) {
-                        SignUpView()
-                    }
+                
+                Image(systemName: "person")
+                Button("Sign-up") {
+                    showSignUpView = true
+                }
+                .padding(.trailing, 15)
+                .sheet(isPresented: $showSignUpView) {
+                    SignUpView()
+                    
                 }
             }
             .overlay(

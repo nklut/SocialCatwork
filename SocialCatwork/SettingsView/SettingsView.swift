@@ -10,59 +10,47 @@ struct SettingsView: View {
     @State private var showResetPassword = false
     
     var body: some View {
-        HStack {
-            Image("logo")
-                .resizable()
-                .frame(width: 40, height: 40, alignment: .leading)
-                .padding()
-            Spacer()
-        }
-        .overlay(
-            Text("Settings")
-                .font(AppStyle.shared.labelFont)
-                .padding()
-        )
-        Spacer()
-        
-        Form {
-            Section {
-                Text("Color schema: \(colorScheme)")
-            }
+        VStack{
+            HeaderView(screenName: "Settings")
             
-            Section {
-                Toggle("Notification sound", isOn: $isNotificationsSoundOn)
-            }
-            
-            Section {
-                Text("User settings")
-                    .font(.headline)
-
-                // Фото пользователя
-                UserImagePicker(imageData: $user.userImage)
-
-                // Имя пользователя
-                TextField("Username", text: $user.name)
-                    .textInputAutocapitalization(.words)
-
-                // Подписчики (пример редактирования)
-                Stepper(
-                    "Followers: \(user.followersCount)",
-                    value: $user.followersCount,
-                    in: 0...1_000_000
-                )
-
-                // Сброс пароля
-                Button("Reset password") {
-                    showResetPassword = true
+            Form {
+                Section {
+                    Text("Color schema: \(colorScheme)")
                 }
-                .sheet(isPresented: $showResetPassword) {
-                    ResetPasswordView(isPresented: $showResetPassword)
+                
+                Section {
+                    Toggle("Notification sound", isOn: $isNotificationsSoundOn)
                 }
+                
+                Section {
+                    Text("User settings")
+                        .font(.headline)
+                    
+                    // Фото пользователя
+                    UserImagePicker(imageData: $user.userImage)
+                    
+                    // Имя пользователя
+                    TextField("Username", text: $user.name)
+                        .textInputAutocapitalization(.words)
+                    
+                    // Подписчики (пример редактирования)
+                    Stepper(
+                        "Followers: \(user.followersCount)",
+                        value: $user.followersCount,
+                        in: 0...1_000_000
+                    )
+                    
+                    // Сброс пароля
+                    Button("Reset password") {
+                        showResetPassword = true
+                    }
+                    .sheet(isPresented: $showResetPassword) {
+                        ResetPasswordView(isPresented: $showResetPassword)
+                    }
+                }
+                
             }
-
         }
-        Spacer()
-        
     }
 }
 

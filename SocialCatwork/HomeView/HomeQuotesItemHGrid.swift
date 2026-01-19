@@ -12,7 +12,6 @@ struct HomeQuotesItemHGrid: View {
                     ForEach(user.quotes) { quote in
                         QuoteItemView(text: quote.text)
                     }
-
                     addQuoteView
                 }
             }

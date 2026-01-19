@@ -5,7 +5,7 @@ import SwiftData
 @main
 struct SocialCatworkApp: App {
     
-    @StateObject private var user = UserProfile()
+    @StateObject private var user = UserStorage.shared.load()
     
     var body: some Scene {
         WindowGroup {

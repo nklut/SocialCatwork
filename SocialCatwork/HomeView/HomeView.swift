@@ -11,18 +11,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack {
-                HStack {
-                    Image("logo")
-                        .resizable()
-                        .frame(width: 40, height: 40)
-                        .padding()
-                    Spacer()
-                }
-                .overlay(
-                    Text("Home")
-                        .font(AppStyle.shared.labelFont)
-                        .padding()
-                )
+                HeaderView(screenName: "Home")
 
                 HStack {
                     Text("Me")

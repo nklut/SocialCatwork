@@ -3,10 +3,21 @@ import SwiftUI
 
 final class UserProfile: ObservableObject, Codable {
 
-    @Published var name: String
-    @Published var followersCount: Int
-    @Published var userImage: Data?
-    @Published var quotes: [UserQuote]
+    @Published var name: String {
+        didSet { UserStorage.shared.save(self) }
+    }
+
+    @Published var followersCount: Int {
+        didSet { UserStorage.shared.save(self) }
+    }
+
+    @Published var userImage: Data? {
+        didSet { UserStorage.shared.save(self) }
+    }
+
+    @Published var quotes: [UserQuote] {
+        didSet { UserStorage.shared.save(self) }
+    }
 
     enum CodingKeys: String, CodingKey {
         case name
@@ -48,9 +59,12 @@ final class UserProfile: ObservableObject, Codable {
     func addQuote(_ text: String) {
         let quote = UserQuote(text: text)
         quotes.insert(quote, at: 0)
+        UserStorage.shared.save(self)
     }
 
     func removeQuote(_ quote: UserQuote) {
         quotes.removeAll { $0.id == quote.id }
+        UserStorage.shared.save(self)
     }
+
 }
