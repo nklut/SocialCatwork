@@ -15,14 +15,15 @@ struct HomeView: View {
                 
                 HomeUserView()
                     .padding()
-
+                
+ 
                 HStack {
                     Text("Followers")
                         .padding(.leading)
                         .font(AppStyle.shared.mainHeaderFont)
                     Spacer()
                 }
-
+                // Random followers
                 ScrollView(.horizontal) {
                     LazyHStack(spacing: 10) {
                         ForEach(cats) { cat in
@@ -53,7 +54,7 @@ struct HomeView: View {
             }
         }
     }
-
+    // API manager, loading cats-followers
     private func loadCats() async {
         var result: [HomeCatItem] = []
 
@@ -72,7 +73,6 @@ struct HomeView: View {
                 print("Cat load error:", error)
             }
         }
-
         cats = result
     }
 }

@@ -1,16 +1,17 @@
 import Foundation
 
-// Структура для получения фактов о котах
+// Cat quote
 struct CatFact: Codable {
     let fact: String
     let length: Int
 }
 
+// Get random cat fun fact. API manager
 final class CatAPI {
     static let shared = CatAPI()
     private init() {}
 
-    // Функция для получения случайного факта о котах
+    // Get cat quote data
     func fetchFact() async -> CatFact? {
         let url = URL(string: "https://catfact.ninja/fact")!
 
@@ -24,7 +25,7 @@ final class CatAPI {
     }
 }
 
-// Структура для изображения кота
+// Cat Image
 struct CatImage: Codable, Identifiable {
     let id: String
     let url: String
@@ -32,11 +33,12 @@ struct CatImage: Codable, Identifiable {
     let height: Int
 }
 
+// Get random cat image. API manager
 final class CatImageAPI {
     static let shared = CatImageAPI()
     private init() {}
 
-    // Функция для получения случайного изображения кота
+    // Get random image from API
     func fetchRandomImage() async throws -> CatImage {
         let url = URL(string: "https://api.thecatapi.com/v1/images/search")!
 

@@ -40,6 +40,8 @@ struct SignUpView: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .submitLabel(.done)
+        
+        // Creates User login data if absent. Stored in User Defaults due to backend absence
         VStack {
             Button {
                 auth.userSignUp(login: login, password: password)

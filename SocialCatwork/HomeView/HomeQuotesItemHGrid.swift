@@ -7,6 +7,8 @@ struct HomeQuotesItemHGrid: View {
 
     var body: some View {
         VStack(alignment: .center, spacing: 12) {
+            
+            // Show quotes saved in User Defaults
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 12) {
                     ForEach(user.quotes) { quote in
@@ -18,7 +20,8 @@ struct HomeQuotesItemHGrid: View {
             }
         }
     }
-
+    
+    // Post new quote and save to User Defaults
     private var addQuoteView: some View {
         VStack(spacing: 8) {
             TextField("Add new quote", text: $newQuoteText)
@@ -38,7 +41,6 @@ struct HomeQuotesItemHGrid: View {
         }
     }
 }
-
 
 #Preview {
     let user = UserProfile(

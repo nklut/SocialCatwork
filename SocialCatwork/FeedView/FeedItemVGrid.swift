@@ -27,7 +27,7 @@ struct FeedItemVGrid: View {
                 .clipped()
                 .cornerRadius(12)
             }
-            // Get random name from list
+            // Get random name from cats list
             Text(name)
                 .font(style.labelFont)
 

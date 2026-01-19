@@ -21,13 +21,13 @@ struct LoginView: View {
                 Spacer()
                 
                 Image(systemName: "person")
+                // Signup button calls the sign-up view
                 Button("Sign-up") {
                     showSignUpView = true
                 }
                 .padding(.trailing, 15)
                 .sheet(isPresented: $showSignUpView) {
                     SignUpView()
-                    
                 }
             }
             .overlay(
@@ -56,8 +56,9 @@ struct LoginView: View {
                 .autocorrectionDisabled()
                 .submitLabel(.done)
             VStack {
+                // Login button, active when fields not empty
+                // If user non-exists calls sign-up
                 Button {
-                    
                     auth.userLogin(login: login, password: password)
                     
                     if auth.isUserExist && !auth.isPassCorrect {
