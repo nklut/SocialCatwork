@@ -1,5 +1,6 @@
 import Foundation
 
+// Post quote structure
 struct UserQuote: Identifiable, Codable, Equatable {
     let id: UUID
     var text: String

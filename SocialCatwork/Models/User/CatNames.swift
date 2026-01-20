@@ -1,8 +1,10 @@
+
+// Placeholder names, Cause no actual backend
 enum CatNames {
     static let all = [
-        "Milo", "Luna", "Oliver", "Leo", "Bella",
-        "Simba", "Chloe", "Max", "Nala", "Kitty",
-        "Oscar", "Cleo", "Charlie", "Lucy", "Tiger"
+        "Milo", "Luna", "Oliver", "Leo", "Барсик",
+        "Simba", "Мурзик", "Max", "Nala", "Kitty",
+        "Муся", "Cleo", "Charlie", "Нюша", "Tiger"
     ]
 
     static func random() -> String {

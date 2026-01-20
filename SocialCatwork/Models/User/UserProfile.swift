@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 
+
 final class UserProfile: ObservableObject, Codable {
 
     @Published var name: String {
