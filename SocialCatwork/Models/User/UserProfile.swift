@@ -4,6 +4,7 @@ import SwiftUI
 
 final class UserProfile: ObservableObject, Codable {
 
+    // Autosave variable on value changed from UI Action
     @Published var name: String {
         didSet { UserStorage.shared.save(self) }
     }
@@ -19,7 +20,8 @@ final class UserProfile: ObservableObject, Codable {
     @Published var quotes: [UserQuote] {
         didSet { UserStorage.shared.save(self) }
     }
-
+    
+    // User Profile variables
     enum CodingKeys: String, CodingKey {
         case name
         case followersCount
@@ -38,7 +40,9 @@ final class UserProfile: ObservableObject, Codable {
         self.userImage = userImage
         self.quotes = quotes
     }
-
+    
+    
+    // Used by UserStorage on JSONDecoder call
     required init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
 
@@ -47,7 +51,8 @@ final class UserProfile: ObservableObject, Codable {
         userImage = try container.decodeIfPresent(Data.self, forKey: .userImage)
         quotes = try container.decodeIfPresent([UserQuote].self, forKey: .quotes) ?? []
     }
-
+    
+    // Save specific or multiple variables to Profile
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
 
@@ -56,16 +61,16 @@ final class UserProfile: ObservableObject, Codable {
         try container.encode(userImage, forKey: .userImage)
         try container.encode(quotes, forKey: .quotes)
     }
-
+    
+    // Save quote
     func addQuote(_ text: String) {
         let quote = UserQuote(text: text)
         quotes.insert(quote, at: 0)
-        UserStorage.shared.save(self)
     }
-
+    
+    // Remove quote
     func removeQuote(_ quote: UserQuote) {
         quotes.removeAll { $0.id == quote.id }
-        UserStorage.shared.save(self)
     }
 
 }

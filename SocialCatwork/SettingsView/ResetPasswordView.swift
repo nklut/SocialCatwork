@@ -42,13 +42,15 @@ struct ResetPasswordView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
-
+            
+            // Shows specific error while changing password
             if let errorMessage {
                 Text(errorMessage)
                     .foregroundColor(.red)
                     .font(.footnote)
             }
             
+            // Resets the User password or shows the specified error
             Button {
                 resetPassword()
             } label: {
@@ -64,6 +66,7 @@ struct ResetPasswordView: View {
         .padding()
     }
 
+    // Defines error
     private func resetPassword() {
         guard let storedPassword = KeychainManager.shared.load("userPassword") else {
             errorMessage = "No saved password"

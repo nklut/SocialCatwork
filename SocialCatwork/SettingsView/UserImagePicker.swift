@@ -10,11 +10,13 @@ struct UserImagePicker: View {
     var body: some View {
         VStack(spacing: 12) {
             Group {
+                // Show current pic
                 if let data = imageData,
                    let uiImage = UIImage(data: data) {
                     Image(uiImage: uiImage)
                         .resizable()
                         .scaledToFill()
+                // Or placeholder if none
                 } else {
                     Image(systemName: "person.crop.circle.fill")
                         .resizable()
@@ -27,7 +29,8 @@ struct UserImagePicker: View {
             .clipShape(Circle())
             .background(Color(.systemGray6))
             .clipShape(Circle())
-
+            
+            // Picker from picture gallery
             PhotosPicker(
                 selection: $selectedItem,
                 matching: .images,
@@ -37,7 +40,8 @@ struct UserImagePicker: View {
                     .font(.subheadline)
             }
         }
-        .onChange(of: selectedItem) { newItem in
+        // Called when image was picked
+        .onChange(of: selectedItem) { _, newItem in
             guard let newItem else { return }
 
             Task {

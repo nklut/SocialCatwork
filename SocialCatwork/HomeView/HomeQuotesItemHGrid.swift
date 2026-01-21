@@ -6,41 +6,42 @@ struct HomeQuotesItemHGrid: View {
     @State private var newQuoteText: String = ""
 
     var body: some View {
-        VStack(alignment: .center, spacing: 12) {
-            
-            // Show quotes saved in User Defaults
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(spacing: 12) {
-                    ForEach(user.quotes) { quote in
-                        QuoteItemView(text: quote.text)
-                            .padding(.horizontal)
-                    }
-                    addQuoteView
+        VStack(spacing: 12) {
+            List {
+                ForEach(user.quotes) { quote in
+                    QuoteItemView(text: quote.text)
+                        .swipeActions(edge: .trailing) {
+                            Button(role: .destructive) {
+                                user.removeQuote(quote)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                 }
+                addQuoteView
+                    .listRowSeparator(.hidden)
             }
+            .listStyle(.plain)
         }
     }
-    
-    // Post new quote and save to User Defaults
+
     private var addQuoteView: some View {
         VStack(spacing: 8) {
             TextField("Add new quote", text: $newQuoteText)
-                .textFieldStyle(.plain)
                 .padding()
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .background(AppStyle.shared.itemBackground)
                 .cornerRadius(16)
-                .padding(.horizontal)
 
             Button("Post") {
                 guard !newQuoteText.trimmingCharacters(in: .whitespaces).isEmpty else { return }
                 user.addQuote(newQuoteText)
                 newQuoteText = ""
             }
-            .font(AppStyle.shared.textFont)
         }
     }
 }
+
+
 
 #Preview {
     let user = UserProfile(

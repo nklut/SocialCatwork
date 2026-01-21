@@ -10,7 +10,6 @@ struct QuoteItemView: View {
                 .font(AppStyle.shared.textFont)
             Spacer()
         }
-        Divider()
     }
 }
 

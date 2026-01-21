@@ -9,51 +9,51 @@ struct HomeView: View {
     private let columns = [GridItem(.flexible())]
 
     var body: some View {
-        ScrollView {
-            VStack {
-                HeaderView(screenName: "Home")
-                
-                HomeUserView()
-                    .padding()
-                
- 
-                HStack {
-                    Text("Followers")
-                        .padding(.leading)
-                        .font(AppStyle.shared.mainHeaderFont)
-                    Spacer()
-                }
-                // Random followers
-                ScrollView(.horizontal) {
-                    LazyHStack(spacing: 10) {
-                        ForEach(cats) { cat in
-                            HomeItemHGrid(
-                                imageURL: cat.imageURL,
-                                name: cat.name
-                            )
-                            .containerRelativeFrame(.horizontal, count: 3, spacing: 10)
-                        }
+        VStack {
+            HeaderView(screenName: "Home")
+            
+            HomeUserView()
+                .padding()
+            
+            HStack {
+                Text("Followers")
+                    .padding(.leading)
+                    .font(AppStyle.shared.mainHeaderFont)
+                Spacer()
+            }
+            // Random followers
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 10) {
+                    ForEach(cats) { cat in
+                        HomeItemHGrid(
+                            imageURL: cat.imageURL,
+                            name: cat.name
+                        )
+                        .containerRelativeFrame(.horizontal, count: 3, spacing: 10)
                     }
                 }
-                .frame(height: 100)
-                .safeAreaPadding(.horizontal, 16)
-
-                HStack {
-                    Text("My Cat quotes")
-                        .padding()
-                        .font(AppStyle.shared.mainHeaderFont)
-                    Spacer()
+            }
+            .frame(height: 100)
+            .safeAreaPadding(.horizontal, 16)
+            
+            // Load random cats as followers if non exists
+            .task {
+                if cats.isEmpty {
+                    await loadCats()
                 }
-
-                HomeQuotesItemHGrid(user: user)
             }
-        }
-        .task {
-            if cats.isEmpty {
-                await loadCats()
+            
+            HStack {
+                Text("My Cat quotes")
+                    .padding()
+                    .font(AppStyle.shared.mainHeaderFont)
+                Spacer()
             }
+            
+            HomeQuotesItemHGrid(user: user)
         }
     }
+    
     // API manager, loading cats-followers
     private func loadCats() async {
         var result: [HomeCatItem] = []
